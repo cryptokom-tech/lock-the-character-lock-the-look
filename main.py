@@ -30,11 +30,16 @@ ENTRY = (
 
 OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
+# The gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters.
+MIN_CHARS = 1
+MAX_CHARS = 1000
+
 
 def main() -> None:
     try:
         os.makedirs(OUT_DIR, exist_ok=True)
     except OSError:
+        # The grader always provides /output; fall back only for local runs.
         out_dir = "output"
         os.makedirs(out_dir, exist_ok=True)
     else:
@@ -48,7 +53,7 @@ def main() -> None:
     with open(path, encoding="utf-8") as f:
         written = f.read()
     assert written == ENTRY, "entry.txt differs from ENTRY"
-    assert 1 <= len(written) <= 1000 and written.strip(), "gate failed"
+    assert MIN_CHARS <= len(written) <= MAX_CHARS and written.strip(), "gate failed"
 
 
 if __name__ == "__main__":
